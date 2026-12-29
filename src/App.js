@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Linkedin, Mail, Phone, MapPin, ExternalLink, Code, Database, Globe, Download, ChevronDown, ChevronLeft, ChevronRight, Languages } from 'lucide-react';
+import { Linkedin, Mail, Phone, MapPin, ExternalLink, Code, Database, Globe, Download, ChevronDown, ChevronLeft, ChevronRight, Languages, Menu, X } from 'lucide-react';
 
 // Simulación de i18next para el entorno de Claude (en tu proyecto real, instalarías react-i18next)
 const translations = {
@@ -15,7 +15,7 @@ const translations = {
     hero: {
       greeting: "Hola, yo soy",
       role: "Desarrollador Web",
-      description: "Egresado en Ingeniería en Sistemas Computacionales, con la especialidad de Tecnologías de la Nube, con una sólida ética de trabajo. Soy una persona empática, responsable y ordenada, lo que facilita la colaboración efectiva en equipos de trabajo. Apasionado por el aprendizaje continuo y siempre abierto a adquirir nuevos conocimientos y habilidades para mejorar en mi campo."
+      description: "Titulado en Ingeniería en Sistemas Computacionales, con la especialidad de Tecnologías de la Nube, con una sólida ética de trabajo. Soy una persona empática, responsable y ordenada, lo que facilita la colaboración efectiva en equipos de trabajo. Apasionado por el aprendizaje continuo y siempre abierto a adquirir nuevos conocimientos y habilidades para mejorar en mi campo."
     },
     about: {
       title: "Sobre mí",
@@ -23,7 +23,7 @@ const translations = {
       description: "Me llamo Leonardo, tengo 24 años, soy originario de Morelia Michoacan y egresado de la carrera de Ingeniería en Sistemas Computacionales en el Tecnológico de Morelia. También estudié Soporte y Mantenimiento de Cómputo en el CONALEP Morelia II. A lo largo de mi formación me he especializado en el desarrollo de software, trabajando con diversas tecnologías. Tengo un buen nivel de inglés. Adaptabilidad con facilidad a distintos lenguajes de programación, trabajo en equipo de manera eficaz.",
       skills: "Habilidades/Aptitudes",
       skillsList: {
-        english: "Inglés B2",
+        english: "Inglés B1",
         communication: "Buena comunicación",
         punctual: "Puntual",
         integral: "Integral",
@@ -94,7 +94,7 @@ const translations = {
       description: "My name is Leonardo, I'm 24 years old, originally from Morelia Michoacan and graduated with a degree in Computer Systems Engineering from Tecnológico de Morelia. I also studied Computer Support and Maintenance at CONALEP Morelia II. Throughout my training, I have specialized in software development, working with various technologies. I have a good level of English. I adapt easily to different programming languages and work effectively in teams.",
       skills: "Skills/Abilities",
       skillsList: {
-        english: "English B2",
+        english: "English B1",
         communication: "Good communication",
         punctual: "Punctual",
         integral: "Integral",
@@ -177,6 +177,7 @@ const Portfolio = () => {
   const [activeSection, setActiveSection] = useState('inicio');
   const [isSelectOpen, setIsSelectOpen] = useState(false);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { t, language, changeLanguage } = useTranslation();
 
   // Componente del Carrusel con animación suave
@@ -207,11 +208,11 @@ const Portfolio = () => {
     }, []);
 
     return (
-      <div className="relative w-full max-w-md mx-auto">
+      <div className="relative w-full max-w-sm sm:max-w-md mx-auto">
         <div
-          className="relative h-80 w-full overflow-hidden rounded-2xl"
+          className="relative h-64 sm:h-80 w-full overflow-hidden rounded-2xl"
           style={{
-            backgroundImage: 'url("carousel-background.jpg")', //Fondo del Carrusel
+            backgroundImage: 'url("carousel-background.jpg")',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat'
@@ -350,6 +351,8 @@ const Portfolio = () => {
         behavior: 'smooth'
       });
     }
+    // Cerrar menú móvil después de hacer clic en un enlace
+    setIsMobileMenuOpen(false);
   };
 
   const handleDownloadCV = (languageCV) => {
@@ -382,15 +385,17 @@ const Portfolio = () => {
       <nav className="fixed top-0 w-full bg-black/20 backdrop-blur-lg z-50 border-b border-white/10" style={{ height: `${NAVBAR_HEIGHT}px` }}>
         <div className="mx-auto px-4 h-full">
           <div className="flex justify-between items-center h-full">
+            {/* Logo */}
             <div className="text-xl font-bold bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent">
               <img
                 src="DesarrolladorSF.png"
                 alt="Logo Desarrollador"
-                className="h-30 w-40 object-contain" // Ajusta la altura según necesites
+                className="h-12 sm:h-16 lg:h-20 w-auto object-contain"
               />
             </div>
 
-            <div className="hidden md:flex items-center space-x-8">
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
               {[
                 { id: 'inicio', label: t('nav.home') },
                 { id: 'sobre-mi', label: t('nav.about') },
@@ -401,7 +406,7 @@ const Portfolio = () => {
                 <button
                   key={id}
                   onClick={() => scrollToSection(id)}
-                  className={`hover:text-teal-400 transition-all duration-300 relative py-2 ${activeSection === id
+                  className={`hover:text-teal-400 transition-all duration-300 relative py-2 text-sm xl:text-base ${activeSection === id
                     ? 'text-teal-400'
                     : 'text-gray-300 hover:text-white'
                     }`}
@@ -456,7 +461,8 @@ const Portfolio = () => {
                 >
                   <div className="flex items-center">
                     <Download className="w-4 h-4 mr-2" />
-                    {t('nav.downloadCV')}
+                    <span className="hidden xl:inline">{t('nav.downloadCV')}</span>
+                    <span className="xl:hidden">CV</span>
                   </div>
                   <ChevronDown className={`w-4 h-4 ml-2 transition-transform duration-200 ${isSelectOpen ? 'rotate-180' : ''}`} />
                 </button>
@@ -478,31 +484,120 @@ const Portfolio = () => {
                 )}
               </div>
             </div>
+
+            {/* Mobile Menu Button */}
+            <div className="lg:hidden flex items-center space-x-4">
+              {/* Mobile Language Selector */}
+              <div className="relative language-select-container">
+                <button
+                  onClick={() => setIsLanguageOpen(!isLanguageOpen)}
+                  className="flex items-center px-2 py-2 bg-gradient-to-r from-purple-500 to-indigo-500 text-white rounded-full hover:from-purple-600 hover:to-indigo-600 transition-all duration-300 font-medium"
+                >
+                  <Languages className="w-4 h-4 mr-1" />
+                  <span className="text-sm">
+                    {language === 'es' ? '🇪🇸' : '🇺🇸'}
+                  </span>
+                </button>
+
+                {isLanguageOpen && (
+                  <div className="absolute top-full right-0 mt-2 w-36 bg-gray-900/95 backdrop-blur-lg border border-white/20 rounded-xl shadow-2xl overflow-hidden z-50">
+                    {languageOptions.map((option) => (
+                      <button
+                        key={option.value}
+                        onClick={() => {
+                          changeLanguage(option.value);
+                          setIsLanguageOpen(false);
+                        }}
+                        className={`w-full px-3 py-2 text-left transition-all duration-200 flex items-center space-x-2 border-b border-white/10 last:border-b-0 text-sm ${language === option.value
+                            ? 'bg-purple-500/20 text-purple-300'
+                            : 'text-white hover:bg-purple-500/20 hover:text-purple-300'
+                          }`}
+                      >
+                        <span>{option.flag}</span>
+                        <span className="flex-1">{option.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <button
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="p-2 bg-gradient-to-r from-teal-500 to-blue-500 rounded-full hover:from-teal-600 hover:to-blue-600 transition-all duration-300"
+              >
+                {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
           </div>
         </div>
+
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="lg:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-lg border-t border-white/10">
+            <div className="px-4 py-4 space-y-4">
+              {[
+                { id: 'inicio', label: t('nav.home') },
+                { id: 'sobre-mi', label: t('nav.about') },
+                { id: 'tecnologias', label: t('nav.technologies') },
+                { id: 'proyectos', label: t('nav.projects') },
+                { id: 'contacto', label: t('nav.contact') }
+              ].map(({ id, label }) => (
+                <button
+                  key={id}
+                  onClick={() => scrollToSection(id)}
+                  className={`block w-full text-left px-4 py-3 rounded-lg transition-all duration-300 ${activeSection === id
+                    ? 'text-teal-400 bg-teal-500/10'
+                    : 'text-gray-300 hover:text-white hover:bg-white/5'
+                    }`}
+                >
+                  {label}
+                </button>
+              ))}
+              
+              {/* Mobile CV Options */}
+              <div className="pt-4 border-t border-white/10">
+                <p className="text-sm text-gray-400 mb-3 px-4">{t('nav.downloadCV')}</p>
+                {cvOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    onClick={() => {
+                      handleDownloadCV(option.value);
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="w-full px-4 py-3 text-left hover:bg-teal-500/20 transition-all duration-200 flex items-center space-x-3 text-white hover:text-teal-300 rounded-lg"
+                  >
+                    <span className="text-lg">{option.flag}</span>
+                    <span className="flex-1">{option.label}</span>
+                    <Download className="w-4 h-4 opacity-60" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Hero Section */}
-      <section id="inicio" className="min-h-screen flex items-center relative overflow-hidden" style={{ paddingTop: `${NAVBAR_HEIGHT}px` }}>
+      <section id="inicio" className="min-h-screen flex items-center relative overflow-hidden px-4" style={{ paddingTop: `${NAVBAR_HEIGHT + 20}px` }}>
         <div className="absolute inset-0 bg-gradient-to-r from-teal-500/5 to-blue-500/5"></div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="text-left">
-              <p className="text-2xl text-gray-300 mb-4">{t('hero.greeting')}</p>
-              <h1 className="text-6xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-teal-400 via-blue-400 to-slate-400 bg-clip-text text-transparent">
+        <div className="container mx-auto relative z-10">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="text-center lg:text-left order-2 lg:order-1">
+              <p className="text-lg sm:text-xl lg:text-2xl text-gray-300 mb-4">{t('hero.greeting')}</p>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-teal-400 via-blue-400 to-slate-400 bg-clip-text text-transparent">
                 Leonardo
               </h1>
-              <h2 className="text-2xl md:text-3xl text-teal-400 mb-8">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl text-teal-400 mb-6 lg:mb-8">
                 {t('hero.role')}
               </h2>
-              <p className="text-lg text-gray-300 max-w-lg leading-relaxed">
+              <p className="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
                 {t('hero.description')}
               </p>
             </div>
-            <div className="flex justify-center md:justify-end">
+            <div className="flex justify-center lg:justify-end order-1 lg:order-2">
               <div className="relative group">
                 <div className="absolute inset-0 bg-gradient-to-br from-teal-400/10 to-blue-400/10 rounded-3xl blur-xl opacity-50 group-hover:opacity-70 transition-opacity duration-500"></div>
-                <div className="relative w-[400px] h-[480px] rounded-3xl border border-white/10 bg-gradient-to-br from-slate-800/30 to-slate-900/30 backdrop-blur-sm overflow-hidden shadow-2xl group-hover:shadow-teal-500/10 transition-all duration-500">
+                <div className="relative w-[280px] h-[340px] sm:w-[320px] sm:h-[380px] lg:w-[400px] lg:h-[480px] rounded-3xl border border-white/10 bg-gradient-to-br from-slate-800/30 to-slate-900/30 backdrop-blur-sm overflow-hidden shadow-2xl group-hover:shadow-teal-500/10 transition-all duration-500">
                   <img
                     src="Sinfondoleo.png"
                     alt="Leonardo - Desarrollador Web"
@@ -517,28 +612,30 @@ const Portfolio = () => {
       </section>
 
       {/* About Section */}
-      <section id="sobre-mi" className="py-10 relative" style={{ scrollMarginTop: `${NAVBAR_HEIGHT}px` }}>
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center mb-16 bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent">
+      <section id="sobre-mi" className="py-10 lg:py-20 relative px-4" style={{ scrollMarginTop: `${NAVBAR_HEIGHT}px` }}>
+        <div className="container mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12 lg:mb-16 bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent">
             {t('about.title')}
           </h2>
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <PhotoCarousel />
-            <div>
-              <h3 className="text-2xl font-semibold mb-6 text-teal-400">{t('about.aboutMe')}</h3>
-              <p className="text-gray-300 mb-6">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="order-2 lg:order-1">
+              <PhotoCarousel />
+            </div>
+            <div className="order-1 lg:order-2">
+              <h3 className="text-xl sm:text-2xl font-semibold mb-4 lg:mb-6 text-teal-400">{t('about.aboutMe')}</h3>
+              <p className="text-gray-300 mb-6 text-sm sm:text-base leading-relaxed">
                 {t('about.description')}
               </p>
-              <h3 className="text-2xl font-semibold mb-6 text-teal-400">{t('about.skills')}</h3>
-              <div className="grid md:grid-cols-2 gap-12 items-center">
-                <ul className="text-gray-300 mb-6 list-disc list-inside">
+              <h3 className="text-xl sm:text-2xl font-semibold mb-4 lg:mb-6 text-teal-400">{t('about.skills')}</h3>
+              <div className="grid sm:grid-cols-2 gap-6 lg:gap-12 items-start">
+                <ul className="text-gray-300 mb-6 list-disc list-inside space-y-2 text-sm sm:text-base">
                   <li>{t('about.skillsList.english')}</li>
                   <li>{t('about.skillsList.communication')}</li>
                   <li>{t('about.skillsList.punctual')}</li>
                   <li>{t('about.skillsList.integral')}</li>
                   <li>{t('about.skillsList.bootstrap')}</li>
                 </ul>
-                <ul className="text-gray-300 mb-6 list-disc list-inside">
+                <ul className="text-gray-300 mb-6 list-disc list-inside space-y-2 text-sm sm:text-base">
                   <li>{t('about.skillsList.fastLearning')}</li>
                   <li>{t('about.skillsList.teamwork')}</li>
                   <li>{t('about.skillsList.adaptability')}</li>
@@ -552,25 +649,25 @@ const Portfolio = () => {
       </section>
 
       {/* Technologies Section */}
-      <section id="tecnologias" className="py-10 bg-black/20" style={{ scrollMarginTop: `${NAVBAR_HEIGHT}px` }}>
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center mb-16 bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent">
+      <section id="tecnologias" className="py-10 lg:py-20 bg-black/20 px-4" style={{ scrollMarginTop: `${NAVBAR_HEIGHT}px` }}>
+        <div className="container mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12 lg:mb-16 bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent">
             {t('technologies.title')}
           </h2>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-12">
             {Object.entries(techCategories).map(([key, category], index) => (
               <div
                 key={key}
-                className="group bg-white/5 rounded-2xl p-8 backdrop-blur-sm border border-white/10 hover:border-white/30 transition-all duration-500 hover:transform hover:scale-105 hover:bg-white/10"
+                className="group bg-white/5 rounded-2xl p-6 lg:p-8 backdrop-blur-sm border border-white/10 hover:border-white/30 transition-all duration-500 hover:transform hover:scale-105 hover:bg-white/10"
               >
                 <div className="text-center mb-6">
-                  <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-r ${category.color} mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                  <div className={`inline-flex items-center justify-center w-14 h-14 lg:w-16 lg:h-16 rounded-2xl bg-gradient-to-r ${category.color} mb-4 group-hover:scale-110 transition-transform duration-300`}>
                     <div className="text-white">
                       {category.icon}
                     </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-white mb-2">{category.title}</h3>
+                  <h3 className="text-xl lg:text-2xl font-bold text-white mb-2">{category.title}</h3>
                   <div className={`h-1 w-12 mx-auto bg-gradient-to-r ${category.color} rounded-full`}></div>
                 </div>
 
@@ -581,7 +678,7 @@ const Portfolio = () => {
                       className="flex items-center p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-all duration-300 hover:transform hover:translateX-2"
                     >
                       <div className={`w-2 h-2 rounded-full bg-gradient-to-r ${category.color} mr-3 flex-shrink-0`}></div>
-                      <span className="text-gray-300 group-hover:text-white transition-colors duration-300">
+                      <span className="text-sm lg:text-base text-gray-300 group-hover:text-white transition-colors duration-300">
                         {tech}
                       </span>
                     </div>
@@ -591,28 +688,28 @@ const Portfolio = () => {
             ))}
           </div>
 
-          <div className="bg-white/5 rounded-2xl p-8 backdrop-blur-sm border border-white/10 hover:border-teal-400/30 transition-all duration-500 group">
+          <div className="bg-white/5 rounded-2xl p-6 lg:p-8 backdrop-blur-sm border border-white/10 hover:border-teal-400/30 transition-all duration-500 group">
             <div className="text-center mb-8">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 mb-4 group-hover:scale-110 transition-transform duration-300">
+              <div className="inline-flex items-center justify-center w-14 h-14 lg:w-16 lg:h-16 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 mb-4 group-hover:scale-110 transition-transform duration-300">
                 <div className="text-white">
-                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 lg:w-8 lg:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                 </div>
               </div>
-              <h3 className="text-3xl font-bold text-white mb-2">{t('technologies.tools')}</h3>
-              <p className="text-gray-400">{t('technologies.toolsDescription')}</p>
+              <h3 className="text-2xl lg:text-3xl font-bold text-white mb-2">{t('technologies.tools')}</h3>
+              <p className="text-sm lg:text-base text-gray-400">{t('technologies.toolsDescription')}</p>
               <div className="h-1 w-16 mx-auto bg-gradient-to-r from-orange-500 to-amber-500 rounded-full mt-4"></div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-3 lg:gap-4">
               {toolsList.map((tool, index) => (
                 <div
                   key={tool}
-                  className="bg-white/5 rounded-xl p-4 text-center hover:bg-gradient-to-r hover:from-orange-500/20 hover:to-amber-500/20 transition-all duration-300 hover:transform hover:scale-105 border border-white/5 hover:border-orange-400/30 group/tool"
+                  className="bg-white/5 rounded-xl p-3 lg:p-4 text-center hover:bg-gradient-to-r hover:from-orange-500/20 hover:to-amber-500/20 transition-all duration-300 hover:transform hover:scale-105 border border-white/5 hover:border-orange-400/30 group/tool"
                 >
-                  <span className="text-sm text-gray-300 group-hover/tool:text-white transition-colors duration-300 font-medium">
+                  <span className="text-xs lg:text-sm text-gray-300 group-hover/tool:text-white transition-colors duration-300 font-medium">
                     {tool}
                   </span>
                 </div>
@@ -623,39 +720,39 @@ const Portfolio = () => {
       </section>
 
       {/* Projects Section */}
-      <section id="proyectos" className="py-10" style={{ scrollMarginTop: `${NAVBAR_HEIGHT}px` }}>
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center mb-8 bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent">
+      <section id="proyectos" className="py-10 lg:py-20 px-4" style={{ scrollMarginTop: `${NAVBAR_HEIGHT}px` }}>
+        <div className="container mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 lg:mb-12 bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent">
             {t('projects.title')}
           </h2>
-          <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto">
             {/* Proyecto CECATI 35 */}
             <div className="bg-white/5 rounded-xl overflow-hidden backdrop-blur-sm border border-white/10 hover:border-teal-400/50 transition-all duration-300 hover:transform hover:scale-105">
-              <div className="h-48 bg-gradient-to-br from-teal-500/10 to-blue-500/10 flex items-center justify-center">
-                <img src="Portada Cecati.jpg" className="w-full h-full object-cover" />
+              <div className="h-48 sm:h-56 bg-gradient-to-br from-teal-500/10 to-blue-500/10 flex items-center justify-center overflow-hidden">
+                <img src="Portada Cecati.jpg" className="w-full h-full object-cover" alt="CECATI 35 Project" />
               </div>
-              <div className="p-6">
-                <h3 className="text-xl font-semibold mb-3">{t('projects.cecati.title')}</h3>
-                <p className="text-gray-400 mb-4">{t('projects.cecati.description')}</p>
+              <div className="p-4 lg:p-6">
+                <h3 className="text-lg lg:text-xl font-semibold mb-3">{t('projects.cecati.title')}</h3>
+                <p className="text-sm lg:text-base text-gray-400 mb-4 leading-relaxed">{t('projects.cecati.description')}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
-                  <span className="px-3 py-1 bg-teal-400/20 text-teal-400 rounded-full text-sm">
+                  <span className="px-2 lg:px-3 py-1 bg-teal-400/20 text-teal-400 rounded-full text-xs lg:text-sm">
                     React
                   </span>
-                  <span className="px-3 py-1 bg-teal-400/20 text-teal-400 rounded-full text-sm">
+                  <span className="px-2 lg:px-3 py-1 bg-teal-400/20 text-teal-400 rounded-full text-xs lg:text-sm">
                     Tailwind CSS
                   </span>
-                  <span className="px-3 py-1 bg-teal-400/20 text-teal-400 rounded-full text-sm">
+                  <span className="px-2 lg:px-3 py-1 bg-teal-400/20 text-teal-400 rounded-full text-xs lg:text-sm">
                     NodeJS
                   </span>
-                  <span className="px-3 py-1 bg-teal-400/20 text-teal-400 rounded-full text-sm">
+                  <span className="px-2 lg:px-3 py-1 bg-teal-400/20 text-teal-400 rounded-full text-xs lg:text-sm">
                     Firebase
                   </span>
-                  <span className="px-3 py-1 bg-teal-400/20 text-teal-400 rounded-full text-sm">
+                  <span className="px-2 lg:px-3 py-1 bg-teal-400/20 text-teal-400 rounded-full text-xs lg:text-sm">
                     Git
                   </span>
                 </div>
                 <div className="flex space-x-4">
-                  <a href='https://cecati35.edu.mx/' target="_blank" rel="noopener noreferrer" className="flex items-center text-teal-400 hover:text-teal-300 transition-colors">
+                  <a href='https://cecati35.edu.mx/' target="_blank" rel="noopener noreferrer" className="flex items-center text-teal-400 hover:text-teal-300 transition-colors text-sm lg:text-base">
                     <ExternalLink className="w-4 h-4 mr-2" />
                     {t('projects.cecati.link')}
                   </a>
@@ -665,30 +762,30 @@ const Portfolio = () => {
 
             {/* Proyecto Portafolio Personal */}
             <div className="bg-white/5 rounded-xl overflow-hidden backdrop-blur-sm border border-white/10 hover:border-blue-400/50 transition-all duration-300 hover:transform hover:scale-105">
-              <div className="h-48 bg-gradient-to-br from-blue-500/10 to-purple-500/10 flex items-center justify-center">
-                <img src="image.png" className="w-full h-full object-cover" alt="Preview del portafolio" />
+              <div className="h-48 sm:h-56 bg-gradient-to-br from-blue-500/10 to-purple-500/10 flex items-center justify-center overflow-hidden">
+                <img src="imageportafolio.png" className="w-full h-full object-cover" alt="Preview del portafolio" />
               </div>
-              <div className="p-6">
-                <h3 className="text-xl font-semibold mb-3">{t('projects.portfolio.title')}</h3>
-                <p className="text-gray-400 mb-4">{t('projects.portfolio.description')}</p>
+              <div className="p-4 lg:p-6">
+                <h3 className="text-lg lg:text-xl font-semibold mb-3">{t('projects.portfolio.title')}</h3>
+                <p className="text-sm lg:text-base text-gray-400 mb-4 leading-relaxed">{t('projects.portfolio.description')}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
-                  <span className="px-3 py-1 bg-blue-400/20 text-blue-400 rounded-full text-sm">
+                  <span className="px-2 lg:px-3 py-1 bg-blue-400/20 text-blue-400 rounded-full text-xs lg:text-sm">
                     React
                   </span>
-                  <span className="px-3 py-1 bg-blue-400/20 text-blue-400 rounded-full text-sm">
+                  <span className="px-2 lg:px-3 py-1 bg-blue-400/20 text-blue-400 rounded-full text-xs lg:text-sm">
                     Tailwind CSS
                   </span>
-                  <span className="px-3 py-1 bg-blue-400/20 text-blue-400 rounded-full text-sm">
+                  <span className="px-2 lg:px-3 py-1 bg-blue-400/20 text-blue-400 rounded-full text-xs lg:text-sm">
                     Lucide React
                   </span>
-                  <span className="px-3 py-1 bg-blue-400/20 text-blue-400 rounded-full text-sm">
+                  <span className="px-2 lg:px-3 py-1 bg-blue-400/20 text-blue-400 rounded-full text-xs lg:text-sm">
                     Responsive
                   </span>
                 </div>
                 <div className="flex space-x-4">
                   <button
                     onClick={() => scrollToSection('inicio')}
-                    className="flex items-center text-blue-400 hover:text-blue-300 transition-colors"
+                    className="flex items-center text-blue-400 hover:text-blue-300 transition-colors text-sm lg:text-base"
                   >
                     <ExternalLink className="w-4 h-4 mr-2" />
                     {t('projects.portfolio.link')}
@@ -701,28 +798,28 @@ const Portfolio = () => {
       </section>
 
       {/* Contact Section */}
-      <section id="contacto" className="py-10 bg-black/20" style={{ scrollMarginTop: `${NAVBAR_HEIGHT}px` }}>
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center mb-8 bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent">
+      <section id="contacto" className="py-10 lg:py-20 bg-black/20 px-4" style={{ scrollMarginTop: `${NAVBAR_HEIGHT}px` }}>
+        <div className="container mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 lg:mb-12 bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent">
             {t('contact.title')}
           </h2>
 
-          <div className="text-center mb-16">
-            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+          <div className="text-center mb-12 lg:mb-16">
+            <p className="text-lg lg:text-xl text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
               {t('contact.description')}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 max-w-6xl mx-auto">
             {/* Correo */}
             <div className="group text-center">
-              <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-blue-400 to-blue-500 rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110">
-                <Mail className="w-10 h-10 text-white" />
+              <div className="w-16 h-16 lg:w-20 lg:h-20 mx-auto mb-4 lg:mb-6 bg-gradient-to-br from-blue-400 to-blue-500 rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110">
+                <Mail className="w-8 h-8 lg:w-10 lg:h-10 text-white" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-2">{t('contact.email')}</h3>
+              <h3 className="text-lg lg:text-xl font-bold text-white mb-2">{t('contact.email')}</h3>
               <a
                 href="mailto:leonardo.segl7@gmail.com"
-                className="text-blue-400 hover:text-blue-300 transition-colors duration-300 break-all"
+                className="text-sm lg:text-base text-blue-400 hover:text-blue-300 transition-colors duration-300 break-all"
               >
                 leonardo.segl7@gmail.com
               </a>
@@ -730,15 +827,15 @@ const Portfolio = () => {
 
             {/* WhatsApp */}
             <div className="group text-center">
-              <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110">
-                <Phone className="w-10 h-10 text-white" />
+              <div className="w-16 h-16 lg:w-20 lg:h-20 mx-auto mb-4 lg:mb-6 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110">
+                <Phone className="w-8 h-8 lg:w-10 lg:h-10 text-white" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-2">{t('contact.whatsapp')}</h3>
+              <h3 className="text-lg lg:text-xl font-bold text-white mb-2">{t('contact.whatsapp')}</h3>
               <a
                 href="https://wa.me/4431693072"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-green-400 hover:text-green-300 transition-colors duration-300"
+                className="text-sm lg:text-base text-green-400 hover:text-green-300 transition-colors duration-300"
               >
                 +52 443 169 3072
               </a>
@@ -746,15 +843,15 @@ const Portfolio = () => {
 
             {/* LinkedIn */}
             <div className="group text-center">
-              <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110">
-                <Linkedin className="w-10 h-10 text-white" />
+              <div className="w-16 h-16 lg:w-20 lg:h-20 mx-auto mb-4 lg:mb-6 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110">
+                <Linkedin className="w-8 h-8 lg:w-10 lg:h-10 text-white" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-2">{t('contact.linkedin')}</h3>
+              <h3 className="text-lg lg:text-xl font-bold text-white mb-2">{t('contact.linkedin')}</h3>
               <a
                 href="https://linkedin.com/in/leonardo-serrato-4a8759373"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-400 hover:text-blue-300 transition-colors duration-300"
+                className="text-sm lg:text-base text-blue-400 hover:text-blue-300 transition-colors duration-300"
               >
                 {t('contact.linkedinText')}
               </a>
@@ -762,11 +859,11 @@ const Portfolio = () => {
 
             {/* Ubicación */}
             <div className="group text-center">
-              <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-red-400 to-red-600 rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110">
-                <MapPin className="w-10 h-10 text-white" />
+              <div className="w-16 h-16 lg:w-20 lg:h-20 mx-auto mb-4 lg:mb-6 bg-gradient-to-br from-red-400 to-red-600 rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110">
+                <MapPin className="w-8 h-8 lg:w-10 lg:h-10 text-white" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-2">{t('contact.location')}</h3>
-              <p className="text-red-400">
+              <h3 className="text-lg lg:text-xl font-bold text-white mb-2">{t('contact.location')}</h3>
+              <p className="text-sm lg:text-base text-red-400">
                 {t('contact.locationText')}
               </p>
             </div>
@@ -775,9 +872,9 @@ const Portfolio = () => {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 border-t border-white/10">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-gray-400">
+      <footer className="py-6 lg:py-8 border-t border-white/10 px-4">
+        <div className="container mx-auto text-center">
+          <p className="text-sm lg:text-base text-gray-400">
             {t('footer.copyright')}
           </p>
         </div>
