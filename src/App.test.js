@@ -95,3 +95,13 @@ test('el botón de copiar copia el correo', async () => {
   await waitFor(() => expect(writeText).toHaveBeenCalledWith('leonardo.segl7@gmail.com'));
   expect(await screen.findByText('Copiado al portapapeles')).toBeInTheDocument();
 });
+
+test('las imágenes bloquean el menú contextual y el arrastre, el texto no', () => {
+  localStorage.setItem('portfolio-language', 'es');
+  render(<App />);
+  const photo = screen.getByAltText(/^Leonardo - /);
+  // fireEvent devuelve false cuando se llamó a preventDefault
+  expect(fireEvent.contextMenu(photo)).toBe(false);
+  expect(fireEvent.dragStart(photo)).toBe(false);
+  expect(fireEvent.contextMenu(screen.getByText('Hola, yo soy'))).toBe(true);
+});

@@ -38,6 +38,14 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* Fotos: sin selección, arrastre ni menú al mantener presionado (iOS) */
+img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* Selección de texto y foco visible con el color de la marca */
 ::selection {
   background: rgb(var(--color-accent) / 0.35);

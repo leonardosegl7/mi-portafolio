@@ -15,11 +15,19 @@ import { Contact } from './components/sections/Contact';
 import { useActiveSection } from './hooks/useActiveSection';
 import { SECTION_IDS } from './data/profile';
 
+// Evita el menú contextual (guardar, copiar, abrir) y el arrastre sobre las imágenes.
+// Es un disuasivo: no impide capturas de pantalla ni el uso de las herramientas del navegador.
+const blockOnImages = (event) => {
+  const { target } = event;
+  // El botón cubre las tarjetas de proyecto, donde una capa queda encima de la imagen
+  if (target.closest?.('img') || target.closest?.('button')?.querySelector('img')) event.preventDefault();
+};
+
 function Portfolio() {
   const activeSection = useActiveSection(SECTION_IDS);
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="min-h-screen bg-paper text-ink" onContextMenu={blockOnImages} onDragStart={blockOnImages}>
       <Navbar activeSection={activeSection} />
       <main>
         <Hero />
