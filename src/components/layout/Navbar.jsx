@@ -70,7 +70,13 @@ export function Navbar({ activeSection }) {
             aria-label={t('nav.home')}
             className="cursor-pointer transition-transform duration-300 hover:scale-105"
           >
-            <span aria-hidden="true" className="brand-logo h-12 sm:h-16 lg:h-20" style={{ maskImage: 'url("DesarrolladorSF.png")', WebkitMaskImage: 'url("DesarrolladorSF.png")' }} />
+            <span aria-hidden="true" className="flex items-center gap-2.5 text-left">
+              <img src="icons/leo-terracota.png" alt="" className="h-11 w-auto lg:h-14" />
+              <span className="leading-tight">
+                <span className="block text-lg font-bold text-brand lg:text-xl">Leonardo</span>
+                <span className="block text-xs text-muted">{t('hero.role')}</span>
+              </span>
+            </span>
           </button>
 
           {/* Desktop */}

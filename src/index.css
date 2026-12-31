@@ -15,19 +15,6 @@
   --tone-ivory: 252 249 245;   /* #FCF9F5 Inicio, Experiencia y Proyectos */
 }
 
-/* Logo recoloreado: el PNG se usa como máscara (nombre en terracota, subtítulo en oscuro) */
-.brand-logo {
-  display: block;
-  aspect-ratio: 444 / 292;
-  background: linear-gradient(rgb(var(--color-brand)) 51%, rgb(var(--color-muted)) 51%);
-  -webkit-mask-position: center;
-  -webkit-mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
-  mask-repeat: no-repeat;
-}
-
 body {
   margin: 0;
   background: rgb(var(--color-paper));
