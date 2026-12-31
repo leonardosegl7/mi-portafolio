@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" href="%PUBLIC_URL%/Logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#efe5db" />
     <meta
       name="description"
       content="Portafolio de Leonardo Serrato, Desarrollador Front-end (React, Next.js) e Ingeniero en Sistemas Computacionales en Morelia, Michoacán."
@@ -23,6 +23,21 @@
 
     <!-- TODO: reemplazar el CDN por Tailwind instalado (el CDN no es para producción) -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Colores de la paleta: los valores están en src/index.css
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: Object.fromEntries(
+              ['paper', 'panel', 'raised', 'brand', 'accent', 'ink', 'muted', 'detail'].map((name) => [
+                name,
+                'rgb(var(--color-' + name + ') / <alpha-value>)'
+              ])
+            )
+          }
+        }
+      };
+    </script>
     <title>Portafolio Leonardo</title>
   </head>
   <body>

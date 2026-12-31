@@ -8,7 +8,7 @@ export function SectionTitle({ children, align = 'center', className }) {
   return (
     <div className={cn('mb-8 lg:mb-10', centered ? 'text-center' : 'text-center lg:text-left', className)}>
       <motion.h2
-        className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent"
+        className="text-3xl sm:text-4xl font-bold text-ink"
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.6 }}
@@ -19,7 +19,7 @@ export function SectionTitle({ children, align = 'center', className }) {
       <motion.span
         aria-hidden="true"
         className={cn(
-          'mt-3 block h-1 w-16 rounded-full bg-gradient-to-r from-teal-400 to-blue-400',
+          'mt-3 block h-1 w-16 rounded-full bg-accent',
           centered ? 'mx-auto origin-center' : 'mx-auto lg:mx-0 origin-left'
         )}
         initial={{ scaleX: 0 }}

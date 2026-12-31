@@ -1,14 +1,14 @@
 // Clases completas (no generadas dinámicamente) para que Tailwind las detecte
 export const ACCENTS = {
-  teal: {
-    border: 'hover:border-teal-400/50',
-    tag: 'bg-teal-400/20 text-teal-400',
-    link: 'text-teal-400 hover:text-teal-300'
+  primary: {
+    border: 'hover:border-accent/50',
+    tag: 'bg-accent/20 text-accent',
+    link: 'text-accent hover:text-ink'
   },
-  blue: {
-    border: 'hover:border-blue-400/50',
-    tag: 'bg-blue-400/20 text-blue-400',
-    link: 'text-blue-400 hover:text-blue-300'
+  secondary: {
+    border: 'hover:border-muted/50',
+    tag: 'bg-muted/20 text-muted',
+    link: 'text-muted hover:text-ink'
   }
 };
 
@@ -21,7 +21,7 @@ export const PROJECTS = [
     key: 'cecati',
     image: 'Portada Cecati.jpg',
     tags: ["React", "Tailwind CSS", "Node.js", "Firebase", "Git"],
-    accent: 'teal',
+    accent: 'primary',
     href: 'https://cecati35.edu.mx/'
   },
   {
@@ -29,7 +29,7 @@ export const PROJECTS = [
     image: 'projects/pos-1.jpg',
     gallery: ['projects/pos-1.jpg', 'projects/pos-2.jpg', 'projects/pos-3.jpg'],
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand", "Socket.io", "NestJS"],
-    accent: 'teal',
+    accent: 'primary',
     screenshot: true,
     private: true
   },
@@ -38,7 +38,7 @@ export const PROJECTS = [
     image: 'projects/agricola-1.jpg',
     gallery: ['projects/agricola-1.jpg', 'projects/agricola-2.jpg', 'projects/agricola-3.jpg'],
     tags: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "Zustand"],
-    accent: 'teal',
+    accent: 'primary',
     screenshot: true,
     private: true
   },
@@ -47,7 +47,7 @@ export const PROJECTS = [
     image: 'projects/scrum-1.jpg',
     gallery: ['projects/scrum-1.jpg', 'projects/scrum-2.jpg', 'projects/scrum-3.jpg'],
     tags: ["Next.js", "TypeScript", "Firebase", "Tailwind CSS", "shadcn/ui"],
-    accent: 'blue',
+    accent: 'secondary',
     screenshot: true,
     private: true
   },
@@ -56,7 +56,7 @@ export const PROJECTS = [
     image: 'projects/almacen-1.jpg',
     gallery: ['projects/almacen-1.jpg', 'projects/almacen-2.jpg', 'projects/almacen-3.jpg'],
     tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "shadcn/ui"],
-    accent: 'blue',
+    accent: 'secondary',
     screenshot: true,
     private: true
   },
@@ -64,7 +64,7 @@ export const PROJECTS = [
     key: 'portfolio',
     image: 'imageportafolio.png',
     tags: ["React", "Tailwind CSS", "Lucide React", "Responsive"],
-    accent: 'blue',
+    accent: 'secondary',
     scrollTop: true
   }
 ];

@@ -3,7 +3,7 @@ import { cn } from '../../lib/cn';
 
 // Tarjeta con un brillo que sigue al cursor. glow = color rgba del brillo.
 export const SpotlightCard = forwardRef(function SpotlightCard(
-  { as: Component = 'div', glow = 'rgba(45, 212, 191, 0.14)', className, style, children, onMouseMove, ...props },
+  { as: Component = 'div', glow = 'rgb(var(--color-accent) / 0.14)', className, style, children, onMouseMove, ...props },
   forwardedRef
 ) {
   const innerRef = useRef(null);
@@ -29,7 +29,7 @@ export const SpotlightCard = forwardRef(function SpotlightCard(
       ref={setRefs}
       onMouseMove={handleMouseMove}
       className={cn(
-        'spotlight-card relative isolate overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition-colors duration-300 hover:border-white/25',
+        'spotlight-card relative isolate overflow-hidden rounded-2xl border border-ink/15 bg-panel transition-colors duration-300 hover:border-ink/25',
         className
       )}
       style={{ '--spot-color': glow, ...style }}

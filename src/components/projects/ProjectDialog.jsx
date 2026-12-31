@@ -17,7 +17,7 @@ export function ProjectDialog({ project }) {
 
   return (
     <DialogContent closeLabel={t('projects.close')}>
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/40">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink/10">
         <AnimatePresence mode="wait">
           <motion.img
             key={images[selected]}
@@ -43,7 +43,7 @@ export function ProjectDialog({ project }) {
               aria-current={index === selected}
               className={cn(
                 'relative h-16 w-28 flex-shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition-all duration-200',
-                index === selected ? 'border-teal-400' : 'border-transparent opacity-60 hover:opacity-100'
+                index === selected ? 'border-accent' : 'border-transparent opacity-60 hover:opacity-100'
               )}
             >
               <img src={image} alt="" className="h-full w-full object-cover object-left-top" />
@@ -54,11 +54,11 @@ export function ProjectDialog({ project }) {
 
       <div className="p-5 lg:p-6">
         <DialogTitle className="mb-2 pr-8 text-2xl font-bold">{title}</DialogTitle>
-        <DialogDescription className="mb-5 leading-relaxed text-gray-300">
+        <DialogDescription className="mb-5 leading-relaxed text-ink/80">
           {t(`projects.${project.key}.description`)}
         </DialogDescription>
 
-        <h4 className="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-400">{t('projects.technologies')}</h4>
+        <h4 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t('projects.technologies')}</h4>
         <div className="mb-6 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <Chip key={tag} variant={project.accent}>{tag}</Chip>
@@ -77,7 +77,7 @@ export function ProjectDialog({ project }) {
           </a>
         )}
         {project.private && (
-          <p className="flex items-start text-sm text-gray-400">
+          <p className="flex items-start text-sm text-muted">
             <Lock className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0" />
             {t('projects.privateTooltip')}
           </p>

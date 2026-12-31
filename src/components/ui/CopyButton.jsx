@@ -36,8 +36,8 @@ export function CopyButton({ value, label, className }) {
         onClick={handleCopy}
         aria-label={`${t('contact.copy')} ${label.toLowerCase()}`}
         className={cn(
-          'relative flex h-9 w-9 flex-shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-300 transition-all duration-200 hover:border-teal-400/60 hover:text-teal-300 active:scale-90',
-          copied && 'border-teal-400/60 text-teal-300',
+          'relative flex h-9 w-9 flex-shrink-0 cursor-pointer items-center justify-center rounded-full border border-ink/15 bg-ink/5 text-ink/80 transition-all duration-200 hover:border-accent/60 hover:text-accent active:scale-90',
+          copied && 'border-accent/60 text-accent',
           className
         )}
       >

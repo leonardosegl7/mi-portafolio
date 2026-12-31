@@ -23,7 +23,7 @@ export function NavDropdown({ trigger, options, onSelect, ariaLabel, tooltip, bu
           aria-expanded={open}
           aria-haspopup="menu"
           className={cn(
-            'flex cursor-pointer items-center rounded-full font-medium text-white transition-all duration-300 hover:scale-105 active:scale-95',
+            'flex cursor-pointer items-center rounded-full font-medium transition-all duration-300 hover:scale-105 active:scale-95',
             buttonClassName
           )}
         >
@@ -43,7 +43,7 @@ export function NavDropdown({ trigger, options, onSelect, ariaLabel, tooltip, bu
             exit={{ opacity: 0, y: -8, scale: 0.96 }}
             transition={{ duration: 0.15 }}
             className={cn(
-              'absolute right-0 top-full z-50 mt-2 origin-top-right overflow-hidden rounded-xl border border-white/20 bg-gray-900/95 shadow-2xl backdrop-blur-lg',
+              'absolute right-0 top-full z-50 mt-2 origin-top-right overflow-hidden rounded-xl border border-ink/20 bg-panel/95 shadow-2xl backdrop-blur-lg',
               menuWidth
             )}
           >
@@ -57,8 +57,8 @@ export function NavDropdown({ trigger, options, onSelect, ariaLabel, tooltip, bu
                   close();
                 }}
                 className={cn(
-                  'flex w-full cursor-pointer items-center space-x-3 border-b border-white/10 px-4 py-3 text-left transition-all duration-200 last:border-b-0',
-                  option.active ? 'bg-white/10 text-teal-300' : 'text-white hover:bg-white/10 hover:pl-5',
+                  'flex w-full cursor-pointer items-center space-x-3 border-b border-ink/15 px-4 py-3 text-left transition-all duration-200 last:border-b-0',
+                  option.active ? 'bg-ink/10 text-accent' : 'text-ink hover:bg-ink/10 hover:pl-5',
                   optionClassName
                 )}
               >

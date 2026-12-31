@@ -2,9 +2,9 @@ import React, { forwardRef } from 'react';
 import { cn } from '../../lib/cn';
 
 const VARIANTS = {
-  neutral: 'bg-white/5 border-white/10 text-gray-200',
-  teal: 'bg-teal-400/15 border-teal-400/20 text-teal-300',
-  blue: 'bg-blue-400/15 border-blue-400/20 text-blue-300'
+  neutral: 'bg-ink/5 border-ink/15 text-ink',
+  primary: 'bg-accent/15 border-accent/20 text-accent',
+  secondary: 'bg-muted/15 border-muted/20 text-muted'
 };
 
 // Etiqueta pequeña (habilidades, tecnologías, tags de proyectos).

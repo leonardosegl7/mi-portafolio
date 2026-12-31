@@ -26,7 +26,7 @@ export function PhotoCarousel() {
   }, [current, isPaused]); // reinicia el temporizador al navegar manualmente
 
   const arrowClass =
-    'absolute top-1/2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-black/50 p-2 text-white opacity-80 backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-teal-500 hover:opacity-100 active:scale-95';
+    'absolute top-1/2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-ink/60 p-2 text-white opacity-80 backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-brand hover:opacity-100 active:scale-95';
 
   return (
     <div
@@ -35,8 +35,7 @@ export function PhotoCarousel() {
       onMouseLeave={() => setIsPaused(false)}
     >
       <div
-        className="group relative h-64 w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/30 sm:h-80"
-        style={{ backgroundImage: 'url("carousel-background.jpg")', backgroundSize: 'cover', backgroundPosition: 'center' }}
+        className="group relative h-64 w-full overflow-hidden rounded-2xl border border-ink/15 shadow-2xl shadow-ink/15 bg-detail/40 sm:h-80"
       >
         <AnimatePresence initial={false} custom={direction}>
           <motion.img
@@ -80,7 +79,7 @@ export function PhotoCarousel() {
             aria-current={index === current}
             className={cn(
               'h-3 cursor-pointer rounded-full transition-all duration-300',
-              index === current ? 'w-8 bg-teal-400' : 'w-3 bg-gray-500 hover:bg-gray-300'
+              index === current ? 'w-8 bg-accent' : 'w-3 bg-muted/60 hover:bg-ink/80'
             )}
           />
         ))}

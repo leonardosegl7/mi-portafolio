@@ -12,17 +12,17 @@ export const DialogDescription = DialogPrimitive.Description;
 export function DialogContent({ children, className, closeLabel }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="dialog-overlay fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm" />
+      <DialogPrimitive.Overlay className="dialog-overlay fixed inset-0 z-[90] bg-ink/60 backdrop-blur-sm" />
       <DialogPrimitive.Content
         className={cn(
-          'dialog-content fixed left-1/2 top-1/2 z-[95] w-[calc(100%-2rem)] max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-white/15 bg-slate-900 text-white shadow-2xl shadow-black/60 focus:outline-none',
+          'dialog-content fixed left-1/2 top-1/2 z-[95] w-[calc(100%-2rem)] max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-ink/15 bg-panel text-ink shadow-2xl shadow-ink/15 focus:outline-none',
           className
         )}
       >
         {children}
         <DialogPrimitive.Close
           aria-label={closeLabel}
-          className="absolute right-3 top-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black/50 text-gray-200 transition-all duration-200 hover:rotate-90 hover:bg-black/80 hover:text-white"
+          className="absolute right-3 top-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-ink/70 text-white transition-all duration-200 hover:rotate-90 hover:bg-ink"
         >
           <X className="h-5 w-5" />
         </DialogPrimitive.Close>

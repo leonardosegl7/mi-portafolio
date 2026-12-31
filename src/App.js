@@ -19,7 +19,7 @@ function Portfolio() {
   const activeSection = useActiveSection(SECTION_IDS);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-gray-800 to-slate-900 text-white">
+    <div className="min-h-screen bg-paper text-ink">
       <Navbar activeSection={activeSection} />
       <main>
         <Hero />
@@ -42,7 +42,7 @@ export default function App() {
       <LanguageProvider>
         <TooltipProvider>
           <Portfolio />
-          <Toaster theme="dark" position="bottom-center" richColors closeButton />
+          <Toaster theme="light" position="bottom-center" richColors closeButton />
         </TooltipProvider>
       </LanguageProvider>
     </MotionConfig>

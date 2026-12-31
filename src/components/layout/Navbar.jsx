@@ -58,7 +58,7 @@ export function Navbar({ activeSection }) {
     <nav
       className={cn(
         'fixed top-0 z-50 w-full border-b backdrop-blur-lg transition-colors duration-300',
-        scrolled ? 'border-white/10 bg-slate-950/70 shadow-lg shadow-black/20' : 'border-transparent bg-black/10'
+        scrolled ? 'border-ink/10 bg-panel/90 shadow-md shadow-ink/5' : 'border-ink/5 bg-panel/60'
       )}
       style={{ height: `${NAVBAR_HEIGHT}px` }}
     >
@@ -70,7 +70,7 @@ export function Navbar({ activeSection }) {
             aria-label={t('nav.home')}
             className="cursor-pointer transition-transform duration-300 hover:scale-105"
           >
-            <img src="DesarrolladorSF.png" alt="" className="h-12 w-auto object-contain sm:h-16 lg:h-20" />
+            <span aria-hidden="true" className="brand-logo h-12 sm:h-16 lg:h-20" style={{ maskImage: 'url("DesarrolladorSF.png")', WebkitMaskImage: 'url("DesarrolladorSF.png")' }} />
           </button>
 
           {/* Desktop */}
@@ -85,13 +85,13 @@ export function Navbar({ activeSection }) {
                   aria-current={isActive ? 'true' : undefined}
                   className={cn(
                     'relative cursor-pointer rounded-full px-3 py-2 text-sm transition-colors duration-300 xl:text-base',
-                    isActive ? 'text-teal-300' : 'text-gray-300 hover:bg-white/5 hover:text-white'
+                    isActive ? 'text-ink' : 'text-ink/80 hover:bg-ink/5 hover:text-ink'
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
-                      className="absolute inset-0 rounded-full border border-teal-400/30 bg-teal-400/10"
+                      className="absolute inset-0 rounded-full bg-detail"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -108,7 +108,7 @@ export function Navbar({ activeSection }) {
                 options={languageMenu}
                 onSelect={changeLanguage}
                 menuWidth="w-40"
-                buttonClassName="bg-gradient-to-r from-purple-500 to-indigo-500 px-3 py-2 hover:from-purple-600 hover:to-indigo-600"
+                buttonClassName="border border-ink/20 px-3 py-2 hover:border-accent hover:text-accent"
               />
             </div>
             <NavDropdown
@@ -116,7 +116,7 @@ export function Navbar({ activeSection }) {
               trigger={<><Download className="mr-2 h-4 w-4" /><span className="hidden xl:inline">{t('nav.downloadCV')}</span><span className="xl:hidden">CV</span></>}
               options={cvMenu}
               onSelect={downloadCV}
-              buttonClassName="bg-gradient-to-r from-teal-500 to-blue-500 px-4 py-2 shadow-lg shadow-teal-500/20 hover:from-teal-600 hover:to-blue-600"
+              buttonClassName="bg-brand px-4 py-2 text-white hover:bg-accent"
             />
           </div>
 
@@ -129,14 +129,14 @@ export function Navbar({ activeSection }) {
               onSelect={changeLanguage}
               menuWidth="w-36"
               showChevron={false}
-              buttonClassName="bg-gradient-to-r from-purple-500 to-indigo-500 p-2"
+              buttonClassName="border border-ink/20 p-2"
             />
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((value) => !value)}
               aria-label={isMobileMenuOpen ? t('a11y.closeMenu') : t('a11y.openMenu')}
               aria-expanded={isMobileMenuOpen}
-              className="cursor-pointer rounded-full bg-gradient-to-r from-teal-500 to-blue-500 p-2 transition-all duration-300 active:scale-90"
+              className="cursor-pointer rounded-full bg-brand p-2 text-white transition-all duration-300 active:scale-90"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -157,7 +157,7 @@ export function Navbar({ activeSection }) {
 
       <motion.div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 h-0.5 origin-left bg-gradient-to-r from-teal-400 via-blue-400 to-purple-400"
+        className="absolute bottom-0 left-0 right-0 h-0.5 origin-left bg-accent"
         style={{ scaleX: progress }}
       />
 
@@ -168,7 +168,7 @@ export function Navbar({ activeSection }) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="absolute left-0 right-0 top-full overflow-hidden border-t border-white/10 bg-slate-950 shadow-2xl shadow-black/50 lg:hidden"
+            className="absolute left-0 right-0 top-full overflow-hidden border-t border-ink/15 bg-panel shadow-2xl shadow-ink/15 lg:hidden"
           >
             <div className="space-y-1 px-4 py-4">
               {navItems.map(({ id, label }, i) => (
@@ -181,15 +181,15 @@ export function Navbar({ activeSection }) {
                   transition={{ delay: i * 0.04 }}
                   className={cn(
                     'block w-full cursor-pointer rounded-lg px-4 py-3 text-left transition-all duration-300',
-                    activeSection === id ? 'bg-teal-500/10 text-teal-400' : 'text-gray-300 hover:bg-white/5 hover:text-white'
+                    activeSection === id ? 'bg-detail text-ink' : 'text-ink/80 hover:bg-ink/5 hover:text-ink'
                   )}
                 >
                   {label}
                 </motion.button>
               ))}
 
-              <div className="mt-3 border-t border-white/10 pt-3">
-                <p className="mb-2 px-4 text-sm text-gray-400">{t('nav.downloadCV')}</p>
+              <div className="mt-3 border-t border-ink/15 pt-3">
+                <p className="mb-2 px-4 text-sm text-muted">{t('nav.downloadCV')}</p>
                 {cvMenu.map((option) => (
                   <button
                     type="button"
@@ -198,7 +198,7 @@ export function Navbar({ activeSection }) {
                       downloadCV(option.value);
                       setIsMobileMenuOpen(false);
                     }}
-                    className="flex w-full cursor-pointer items-center space-x-3 rounded-lg px-4 py-3 text-left text-white transition-all duration-200 hover:bg-teal-500/20 hover:text-teal-300"
+                    className="flex w-full cursor-pointer items-center space-x-3 rounded-lg px-4 py-3 text-left text-ink transition-all duration-200 hover:bg-accent/20 hover:text-accent"
                   >
                     <span className="text-lg">{option.flag}</span>
                     <span className="flex-1">{option.label}</span>

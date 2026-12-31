@@ -7,7 +7,9 @@ export const CAROUSEL_PHOTOS = [
   'Tacos.jpg',
   'NUBE_TOGA.jpg',
   'Perfil.jpg',
-  'Happy.jpg'
+  'Happy.jpg',
+  'Graduacion.jpg',
+  'Boda_Playa.jpg'
 ];
 
 export const developerInfo = {

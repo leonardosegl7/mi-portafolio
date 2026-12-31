@@ -1,5 +1,36 @@
+/* ---------- Paleta "Terracota y crema" ----------
+   Canales RGB para poder usar opacidad (bg-accent/10).
+   Los nombres de Tailwind se declaran en public/index.html. */
+:root {
+  --color-paper: 239 229 219;  /* #EFE5DB fondo */
+  --color-panel: 250 246 241;  /* #FAF6F1 tarjetas y menús */
+  --color-raised: 255 255 255; /* #FFFFFF hover y tooltips */
+  --color-brand: 192 86 52;    /* #C05634 botones y destacados */
+  --color-accent: 160 67 37;   /* #A04325 brand más oscuro, para que los textos pequeños se lean */
+  --color-ink: 45 38 34;       /* #2D2622 texto principal y títulos */
+  --color-muted: 82 71 65;     /* #524741 texto secundario */
+  --color-detail: 223 168 140; /* #DFA88C bordes, sección activa y foto */
+
+  /* Las secciones alternan marfil y crema (el crema es --color-paper) */
+  --tone-ivory: 252 249 245;   /* #FCF9F5 Inicio, Experiencia y Proyectos */
+}
+
+/* Logo recoloreado: el PNG se usa como máscara (nombre en terracota, subtítulo en oscuro) */
+.brand-logo {
+  display: block;
+  aspect-ratio: 444 / 292;
+  background: linear-gradient(rgb(var(--color-brand)) 51%, rgb(var(--color-muted)) 51%);
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
 body {
   margin: 0;
+  background: rgb(var(--color-paper));
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
@@ -22,12 +53,27 @@ button:disabled {
 
 /* Selección de texto y foco visible con el color de la marca */
 ::selection {
-  background: rgba(45, 212, 191, 0.35);
+  background: rgb(var(--color-accent) / 0.35);
 }
 :focus-visible {
-  outline: 2px solid #2dd4bf;
+  outline: 2px solid rgb(var(--color-accent));
   outline-offset: 3px;
 }
+
+/* Tono de fondo de cada sección. Empieza con el tono de la anterior (--from)
+   y pasa al suyo en pocos píxeles, para que no quede una línea dura. */
+.section-tone {
+  background: linear-gradient(to bottom, rgb(var(--from)), rgb(var(--tone)) 64px);
+}
+.tone-cream { --from: var(--tone-ivory); --tone: var(--color-paper); }
+.tone-ivory {
+  --from: var(--color-paper);
+  --tone: var(--tone-ivory);
+  /* Sobre marfil, las tarjetas van en crema suave para que se distingan */
+  --color-panel: 246 238 229;  /* #F6EEE5 */
+  --color-raised: 241 230 219; /* #F1E6DB */
+}
+.hero-tone { background: rgb(var(--tone-ivory)); }
 
 /* ---------- Spotlight: brillo que sigue al cursor (SpotlightCard) ---------- */
 .spotlight-card::before {
@@ -81,8 +127,6 @@ button:disabled {
 /* ---------- Hero: brillo y mancha de color que "respiran" ---------- */
 .hero-glow { animation: breathe 6s ease-in-out infinite; }
 .hero-blob { animation: drift 14s ease-in-out infinite; }
-.portrait-orbit { animation: orbit 40s linear infinite; }
-@keyframes orbit { to { transform: rotate(360deg); } }
 @keyframes breathe {
   0%, 100% { opacity: 0.6; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.04); }

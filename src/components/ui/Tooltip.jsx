@@ -24,12 +24,12 @@ export function Tooltip({ content, children, side = 'top', align = 'center', cla
           sideOffset={8}
           collisionPadding={12}
           className={cn(
-            'tooltip-content z-[100] max-w-xs rounded-lg border border-white/15 bg-slate-900/95 px-3 py-2 text-sm text-gray-100 shadow-xl shadow-black/40 backdrop-blur-md',
+            'tooltip-content z-[100] max-w-xs rounded-lg border border-ink/15 bg-raised px-3 py-2 text-sm text-ink shadow-xl shadow-ink/15 backdrop-blur-md',
             className
           )}
         >
           {content}
-          <TooltipPrimitive.Arrow className="fill-slate-900" width={10} height={5} />
+          <TooltipPrimitive.Arrow className="fill-raised" width={10} height={5} />
         </TooltipPrimitive.Content>
       </TooltipPrimitive.Portal>
     </TooltipPrimitive.Root>

@@ -65,7 +65,7 @@ export function ProjectsCarousel() {
   };
 
   const arrowClass =
-    'absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-slate-900/80 text-white transition-all duration-300 hover:scale-110 hover:border-teal-400 hover:bg-teal-500 active:scale-95 sm:flex';
+    'absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-ink/20 bg-panel/90 text-ink transition-all duration-300 hover:scale-110 hover:border-accent hover:bg-brand hover:text-white active:scale-95 sm:flex';
 
   return (
     <div
@@ -123,7 +123,7 @@ export function ProjectsCarousel() {
                 aria-current={i === index}
                 className={cn(
                   'h-3 cursor-pointer rounded-full transition-all duration-300',
-                  i === index ? 'w-8 bg-teal-400' : 'w-3 bg-gray-500 hover:bg-gray-300'
+                  i === index ? 'w-8 bg-accent' : 'w-3 bg-muted/60 hover:bg-ink/80'
                 )}
               />
             ))}
