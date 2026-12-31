@@ -53,10 +53,10 @@ function ProfilePhoto({ alt }) {
         {/* Foto: abajo se recorta con la misma curva; arriba queda libre */}
         <div className="absolute inset-0 overflow-hidden rounded-b-full">
           <img
-            src="Sinfondoleo.png"
+            src="Leo_Principal.webp"
             alt={alt}
             draggable="false"
-            className="absolute bottom-0 left-1/2 h-[104%] w-auto max-w-none -translate-x-1/2 object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="absolute left-1/2 top-[-6.1%] h-auto w-full max-w-none -translate-x-1/2 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             style={{ transformOrigin: 'bottom center' }}
           />
         </div>
