@@ -12,6 +12,9 @@ import { cn } from '../../lib/cn';
 // Tarjeta de contacto: el enlace ocupa la tarjeta y, si hay copyValue, se agrega un botón de copiar
 function ContactCard({ icon: Icon, color, glow, label, value, href, linkTooltip, copyValue }) {
   const isExternal = href?.startsWith('http');
+  // Si el correo no cabe en una línea, se parte antes de la @
+  const [user, domain] = value.split('@');
+  const breakable = domain ? <>{user}<wbr />@{domain}</> : value;
   const body = (
     <>
       <span className={cn('flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full shadow-lg transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110', color)}>
@@ -19,7 +22,7 @@ function ContactCard({ icon: Icon, color, glow, label, value, href, linkTooltip,
       </span>
       <span className="min-w-0">
         <span className="block text-sm text-muted">{label}</span>
-        <span className="block truncate text-[15px] text-ink transition-colors duration-300 group-hover:text-accent" title={value}>{value}</span>
+        <span className="block text-[15px] [overflow-wrap:anywhere] text-ink transition-colors duration-300 group-hover:text-accent" title={value}>{breakable}</span>
       </span>
     </>
   );
@@ -58,14 +61,14 @@ export function Contact() {
   return (
     <section id="contacto" className="section-tone tone-cream px-4 py-12 lg:py-16" style={{ scrollMarginTop: `${NAVBAR_HEIGHT}px` }}>
       <div className="container mx-auto max-w-6xl">
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_2fr] lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_2fr] lg:gap-10">
           <div className="text-center lg:text-left">
             <SectionTitle align="left" className="!mb-4">{t('contact.title')}</SectionTitle>
             <Reveal as="p" className="text-lg leading-relaxed text-ink/80" delay={0.1}>
               {t('contact.description')}
             </Reveal>
           </div>
-          <Stagger className="grid gap-4 sm:grid-cols-2">
+          <Stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {cards.map(({ key, ...card }) => (
               <StaggerItem key={key}>
                 <ContactCard {...card} />
