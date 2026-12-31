@@ -1,73 +1,60 @@
-# Getting Started with Create React App
+# Portafolio de Leonardo Serrato
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Sitio personal donde presento mi experiencia, las tecnologías que uso y los proyectos en los que he trabajado.
 
-## Available Scripts
+**[Ver el sitio](https://mi-portafolio-e226c.web.app)**
 
-In the project directory, you can run:
+![Pantalla de inicio del portafolio](public/imageportafolio.png)
 
-### `npm start`
+## Qué incluye
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Versión en español e inglés; el idioma elegido se recuerda en la siguiente visita.
+- Carrusel de proyectos con galería de capturas y detalles de cada uno.
+- Diseño adaptable, probado desde 280 px de ancho.
+- Navegación por teclado, foco visible y respeto a la opción "reducir movimiento" del sistema.
+- Descarga del CV en ambos idiomas.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tecnologías
 
-### `npm test`
+| Uso | Herramienta |
+| --- | --- |
+| Interfaz | React 19, Tailwind CSS |
+| Animaciones | Framer Motion |
+| Diálogos y tooltips accesibles | Radix UI |
+| Iconos y avisos | Lucide, Sonner |
+| Pruebas | Jest, React Testing Library |
+| Publicación | Firebase Hosting |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Cómo ejecutarlo
 
-### `npm run build`
+Necesitas Node.js 18 o superior.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+git clone https://github.com/leonardosegl7/mi-portafolio.git
+cd mi-portafolio
+npm install
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Abre http://localhost:3000 en el navegador.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Comando | Qué hace |
+| --- | --- |
+| `npm start` | Inicia el entorno de desarrollo |
+| `npm test` | Ejecuta las pruebas |
+| `npm run build` | Genera la versión de producción en `build/` |
 
-### `npm run eject`
+## Estructura
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+src/
+  components/   secciones, menú, tarjetas y piezas reutilizables
+  data/         proyectos, tecnologías y datos de contacto
+  i18n/         textos en español e inglés
+  hooks/        lógica compartida
+  index.css     paleta de colores y animaciones
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Contacto
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-# mi-portafolio
-# mi-portafolio
-# mi-portafolio
+[LinkedIn](https://www.linkedin.com/in/leonardo-serrato-4a8759373/) · leonardo.segl7@gmail.com
